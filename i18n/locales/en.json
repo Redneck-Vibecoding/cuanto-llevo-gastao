@@ -392,6 +392,7 @@
       "ticket_extract_hint_ai": "Analyzes receipt with OpenAI for more accurate amount, date, description, category, and location detection.",
       "establishment": "Store / Supermarket",
       "establishment_placeholder": "E.g.: Mercadona, Carrefour, Lidl, Walmart...",
+      "establishment_registered": "Saved",
       "items_title": "Items breakdown",
       "items_hint": "Add purchased items for category statistics",
       "add_item": "Add item",

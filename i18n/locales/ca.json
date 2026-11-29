@@ -390,6 +390,7 @@
       "ticket_extract_hint_ai": "Analitza el tiquet amb OpenAI per detectar amb més precisió l’import, la data, la descripció, la categoria i la ubicació.",
       "establishment": "Establiment / Supermercat",
       "establishment_placeholder": "Ex: Mercadona, Carrefour, Lidl, Día...",
+      "establishment_registered": "Registrat",
       "items_title": "Desglossament de productes",
       "items_hint": "Afegeix els productes per a les estadístiques per categoria",
       "add_item": "Afegir producte",

@@ -392,6 +392,7 @@
       "ticket_extract_hint_ai": "Analiza el ticket con OpenAI para detectar con mayor precisión el importe, la fecha, la descripción, la categoría y la ubicación.",
       "establishment": "Establecimiento / Supermercado",
       "establishment_placeholder": "Ej: Mercadona, Carrefour, Lidl, Día...",
+      "establishment_registered": "Registrado",
       "items_title": "Desglose de productos",
       "items_hint": "Añade los productos comprados para las estadísticas por categoría",
       "add_item": "Añadir producto",

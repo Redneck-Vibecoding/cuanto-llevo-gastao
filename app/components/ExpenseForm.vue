@@ -21,6 +21,11 @@ import {
   removePersistentCategory,
   applyPersistentCategoriesToItems
 } from '~/utils/persistentCategories'
+import {
+  COMMON_SUPERMARKETS,
+  buildEstablishmentSuggestions,
+  filterEstablishmentSuggestions
+} from '~/utils/establishments'
 
 const props = withDefaults(defineProps<{
   initialData?: ExpenseRecord | null
@@ -39,10 +44,6 @@ const { t } = useI18n()
 
 const isEditing = computed(() => Boolean(props.initialData))
 const isLoading = ref(false)
-
-const COMMON_SUPERMARKETS = [
-  'Mercadona', 'Carrefour', 'Lidl', 'Dia', 'Alcampo', 'Consum', 'Charter', 'Eroski', 'Aldi', 'Ahorramas', 'Farmacia'
-]
 
 // State with items breakdown
 const state = reactive({
@@ -83,8 +84,87 @@ watch(amountInput, (raw) => {
   state.amount = Number.isFinite(parsed) ? parsed : undefined
 })
 
-const selectSupermarket = (name: string) => {
+const establishmentSuggestions = computed(() =>
+  buildEstablishmentSuggestions(expenseStore.expenses, COMMON_SUPERMARKETS)
+)
+const matchingEstablishments = computed(() =>
+  filterEstablishmentSuggestions(state.description, establishmentSuggestions.value)
+)
+const isEstablishmentDropdownOpen = ref(false)
+const highlightedSuggestionIndex = ref(-1)
+const establishmentListboxId = useId()
+
+const showEstablishmentSuggestions = computed(() => {
+  if (!isEstablishmentDropdownOpen.value) return false
+  const trimmed = state.description.trim()
+  if (!trimmed || matchingEstablishments.value.length === 0) return false
+  if (matchingEstablishments.value.length === 1 && matchingEstablishments.value[0]?.name === trimmed) {
+    return false
+  }
+  return true
+})
+
+const selectEstablishmentSuggestion = (name: string) => {
   state.description = name
+  isEstablishmentDropdownOpen.value = false
+  highlightedSuggestionIndex.value = -1
+}
+
+const selectSupermarket = (name: string) => {
+  selectEstablishmentSuggestion(name)
+}
+
+const onEstablishmentFocus = () => {
+  if (state.description.trim().length > 0) {
+    isEstablishmentDropdownOpen.value = true
+  }
+}
+
+const onEstablishmentBlur = () => {
+  isEstablishmentDropdownOpen.value = false
+  highlightedSuggestionIndex.value = -1
+}
+
+const onEstablishmentInput = () => {
+  isEstablishmentDropdownOpen.value = true
+  highlightedSuggestionIndex.value = -1
+}
+
+const onEstablishmentKeydown = (event: KeyboardEvent) => {
+  if (event.key === 'Escape') {
+    isEstablishmentDropdownOpen.value = false
+    highlightedSuggestionIndex.value = -1
+    return
+  }
+
+  const suggestions = matchingEstablishments.value
+  if (!suggestions.length) return
+
+  if (event.key === 'ArrowDown') {
+    event.preventDefault()
+    isEstablishmentDropdownOpen.value = true
+    highlightedSuggestionIndex.value = highlightedSuggestionIndex.value < suggestions.length - 1
+      ? highlightedSuggestionIndex.value + 1
+      : 0
+    return
+  }
+
+  if (event.key === 'ArrowUp') {
+    if (!showEstablishmentSuggestions.value) return
+    event.preventDefault()
+    highlightedSuggestionIndex.value = highlightedSuggestionIndex.value > 0
+      ? highlightedSuggestionIndex.value - 1
+      : suggestions.length - 1
+    return
+  }
+
+  if (event.key === 'Enter' && showEstablishmentSuggestions.value && highlightedSuggestionIndex.value >= 0) {
+    const selected = suggestions[highlightedSuggestionIndex.value]
+    if (selected) {
+      event.preventDefault()
+      selectEstablishmentSuggestion(selected.name)
+    }
+  }
 }
 
 // Items management
@@ -387,6 +467,8 @@ const resetState = () => {
     state.category = 'alimentacion'
     state.items = []
   }
+  isEstablishmentDropdownOpen.value = false
+  highlightedSuggestionIndex.value = -1
 }
 
 watch(() => props.initialData, resetState, { immediate: true })
@@ -543,9 +625,52 @@ const submitLabel = computed(() => isEditing.value
 
     <!-- Supermarket / Establishment -->
     <UFormField :label="$t('components.expense_form.establishment')" name="description" required>
-      <UInput
-        v-model="state.description" icon="i-heroicons-shopping-bag"
-        :placeholder="$t('components.expense_form.establishment_placeholder')" class="w-full" />
+      <div class="relative">
+        <UInput
+          v-model="state.description"
+          icon="i-heroicons-shopping-bag"
+          :placeholder="$t('components.expense_form.establishment_placeholder')"
+          autocomplete="off"
+          role="combobox"
+          :aria-expanded="showEstablishmentSuggestions"
+          aria-autocomplete="list"
+          :aria-controls="establishmentListboxId"
+          class="w-full"
+          @focus="onEstablishmentFocus"
+          @blur="onEstablishmentBlur"
+          @input="onEstablishmentInput"
+          @keydown="onEstablishmentKeydown"
+        />
+        <ul
+          v-if="showEstablishmentSuggestions"
+          :id="establishmentListboxId"
+          role="listbox"
+          class="absolute z-30 mt-1 max-h-56 w-full overflow-y-auto rounded-xl border border-gray-200 bg-white py-1 shadow-lg dark:border-gray-700 dark:bg-gray-900">
+          <li
+            v-for="(suggestion, idx) in matchingEstablishments"
+            :key="suggestion.name"
+            role="option"
+            :aria-selected="idx === highlightedSuggestionIndex"
+            class="flex cursor-pointer items-center justify-between gap-2 px-3 py-2 text-sm transition-colors"
+            :class="idx === highlightedSuggestionIndex
+              ? 'bg-primary-50 text-primary-700 dark:bg-primary-950/60 dark:text-primary-300'
+              : 'text-gray-700 hover:bg-gray-50 dark:text-gray-200 dark:hover:bg-gray-800/70'"
+            @mousedown.prevent="selectEstablishmentSuggestion(suggestion.name)"
+            @mouseenter="highlightedSuggestionIndex = idx">
+            <span class="flex min-w-0 items-center gap-2">
+              <UIcon
+                :name="suggestion.source === 'history' ? 'i-heroicons-clock' : 'i-heroicons-shopping-bag'"
+                class="h-4 w-4 shrink-0 text-gray-400" />
+              <span class="truncate font-medium">{{ suggestion.name }}</span>
+            </span>
+            <span
+              v-if="suggestion.source === 'history'"
+              class="shrink-0 text-[11px] text-gray-400 dark:text-gray-500">
+              {{ $t('components.expense_form.establishment_registered') }}
+            </span>
+          </li>
+        </ul>
+      </div>
       <div class="mt-2 flex flex-wrap gap-1.5">
         <UBadge
           v-for="market in COMMON_SUPERMARKETS"

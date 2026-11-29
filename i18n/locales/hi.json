@@ -392,6 +392,7 @@
       "ticket_extract_hint_ai": "राशि, तारीख, विवरण, श्रेणी और स्थान का अधिक सटीकता से पता लगाने के लिए OpenAI के साथ रसीद का विश्लेषण करें।",
       "establishment": "प्रतिष्ठान / सुपरमार्केट",
       "establishment_placeholder": "उदा.: Mercadona, Carrefour, Lidl, Reliance...",
+      "establishment_registered": "पंजीकृत",
       "items_title": "उत्पादों का विवरण",
       "items_hint": "श्रेणी के आंकड़ों के लिए खरीदे गए उत्पाद जोड़ें",
       "add_item": "उत्पाद जोड़ें",
