@@ -151,6 +151,7 @@ export function generateExpensesPdf(
     if (norm === 'pescado') return 'pescados'
     if (norm === 'fruta') return 'frutas'
     if (norm === 'verdura') return 'verduras'
+    if (norm === 'comida preparada') return 'comida_preparada'
     return norm
   }
 

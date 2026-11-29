@@ -48,6 +48,7 @@ describe('expense categories', () => {
       'bebidas',
       'aceites_condimentos',
       'conservas',
+      'comida_preparada',
       'limpieza',
       'cuidado_personal',
       'mascotas',

@@ -34,6 +34,7 @@
   - **Verduras y Hortalizas**
   - **Frutas**
   - **Lácteos y Huevos**
+  - **Comida preparada** (platos preparados, listo para comer, etc.)
   - **Bebidas** (agua, refrescos, zumos, etc.)
   - **Limpieza** (detergentes, lejía, lavavajillas, etc.)
   - **Higiene y Cuidado Personal** (gel, champú, desodorante, etc.)

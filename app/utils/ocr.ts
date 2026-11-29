@@ -63,6 +63,10 @@ export function inferCategoryFromItemName(name: string): ExpenseCategory {
   if (/\b(congelad[oa]s?|ultracongelad[oa]s?|hielo|hielos|cubitos|croqueta|croquetas|nuggets?|varitas? merluza|pizza congelada)\b/.test(norm)) {
     return 'congelados'
   }
+  // 2b. Comida preparada (ready-to-eat & takeaway supermarket dishes)
+  if (/\b(comida preparada|plato preparado|listo para comer|tortilla(?:s)?(?: de)? patatas?|tortilla cebolla|ensaladilla(?:\s+rusa)?|lasana|canelones|paella|fideua|arroz al horno|arroz tres delicias|pollo asado|pollo rustido|empanada|empanadillas?|sushi|poke|gyozas?|ramen|yakisoba|sandwich(?:es)?|bocadillo|wrap|burrito|pizza|gazpacho|salmorejo|hummus|guacamole|fabada|cocido|callos|pisto|quiche)\b/.test(norm)) {
+    return 'comida_preparada'
+  }
   // 3. Quesos (separated from other dairy)
   if (/\b(queso|quesos|gouda|havarti|parmesano|parmigiano|mozzarella|manchego|brie|camembert|emmental|roquefort|cheddar|burrata|mascarpone|rallado|curado|semicurado|grana padano|q\.\s*(?:mezcla|curado|semi|semicurado|tierno|fresco|cabra|oveja)|garcia baquero|g\.baq)\b/.test(norm)) {
     return 'quesos'

@@ -268,6 +268,12 @@ describe('inferCategoryFromItemName supermarket segmentation', () => {
     expect(inferCategoryFromItemName('Helado tarrina vainilla')).toBe('helados')
     expect(inferCategoryFromItemName('Polos de limon 6 uds')).toBe('helados')
 
+    // Prepared food vs frozen & meat
+    expect(inferCategoryFromItemName('Tortilla de patatas con cebolla')).toBe('comida_preparada')
+    expect(inferCategoryFromItemName('Ensaladilla rusa')).toBe('comida_preparada')
+    expect(inferCategoryFromItemName('Pollo asado')).toBe('comida_preparada')
+    expect(inferCategoryFromItemName('Pizza fresca barbacoa')).toBe('comida_preparada')
+
     // Household & personal care
     expect(inferCategoryFromItemName('Detergente liquido lavadora')).toBe('limpieza')
     expect(inferCategoryFromItemName('Lejia con detergente')).toBe('limpieza')
