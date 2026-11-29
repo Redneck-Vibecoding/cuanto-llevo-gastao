@@ -1,3 +1,10 @@
+# [1.15.0](https://github.com/Redneck-Vibecoding/cuanto-llevo-gastao/compare/v1.14.1...v1.15.0) (2026-11-29)
+
+
+### Features
+
+* **categories:** add prepared food subcategory (comida_preparada) ([e502171](https://github.com/Redneck-Vibecoding/cuanto-llevo-gastao/commit/e5021719fcd33213e2260332825f92f240f035bb))
+
 ## [1.14.1](https://github.com/Redneck-Vibecoding/cuanto-llevo-gastao/compare/v1.14.0...v1.14.1) (2026-11-05)
 
 
