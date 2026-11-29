@@ -77,8 +77,18 @@ jobs:
 
       - name: Build (Nuxt generate)
         run: |
-          export NUXT_PUBLIC_APP_VERSION="${{ needs.release.outputs.version || '1.0.0' }}"
-          export NUXT_PUBLIC_APP_RELEASE_DATE="$(date +'%Y-%m-%d')"
+          if [ -n "${{ needs.release.outputs.version }}" ]; then
+            export NUXT_PUBLIC_APP_VERSION="${{ needs.release.outputs.version }}"
+            export NUXT_PUBLIC_APP_RELEASE_DATE="$(date +'%Y-%m-%d')"
+          else
+            LATEST_TAG="$(git describe --tags --abbrev=0 2>/dev/null | sed 's/^v//')"
+            if [ -n "$LATEST_TAG" ]; then
+              export NUXT_PUBLIC_APP_VERSION="$LATEST_TAG"
+            else
+              unset NUXT_PUBLIC_APP_VERSION
+            fi
+            unset NUXT_PUBLIC_APP_RELEASE_DATE
+          fi
           if [ -n "${{ vars['NUXT_APP_BASE_URL'] }}" ]; then
             # Ensure leading and trailing slashes
             BASE_URL="${{ vars['NUXT_APP_BASE_URL'] }}"

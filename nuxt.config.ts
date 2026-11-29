@@ -1,5 +1,6 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 import fs from 'node:fs'
+import path from 'node:path'
 
 const baseURL = process.env.NUXT_APP_BASE_URL || '/'
 
@@ -8,7 +9,10 @@ const getReleaseInfo = () => {
   let releaseDate = process.env.NUXT_PUBLIC_APP_RELEASE_DATE || ''
 
   try {
-    const changelogPath = new URL('./CHANGELOG.md', import.meta.url)
+    const changelogUrl = new URL('./CHANGELOG.md', import.meta.url)
+    const changelogPath = fs.existsSync(changelogUrl)
+      ? changelogUrl
+      : path.resolve(process.cwd(), 'CHANGELOG.md')
     if (fs.existsSync(changelogPath)) {
       const changelog = fs.readFileSync(changelogPath, 'utf8')
       const match = changelog.match(/#+\s+\[?(\d+\.\d+\.\d+)\]?.*?\((\d{4}-\d{2}-\d{2})\)/)
@@ -23,6 +27,11 @@ const getReleaseInfo = () => {
 
   if (!version) version = '1.0.0'
   if (!releaseDate) releaseDate = new Date().toISOString().slice(0, 10)
+
+  // Clear placeholder env value so Nitro runtimeConfig does not override the resolved version back to 1.0.0
+  if (process.env.NUXT_PUBLIC_APP_VERSION === '1.0.0' && version !== '1.0.0') {
+    delete process.env.NUXT_PUBLIC_APP_VERSION
+  }
 
   return { version, releaseDate }
 }
