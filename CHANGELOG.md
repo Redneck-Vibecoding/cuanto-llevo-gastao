@@ -1,3 +1,10 @@
+## [1.16.1](https://github.com/Redneck-Vibecoding/cuanto-llevo-gastao/compare/v1.16.0...v1.16.1) (2026-11-29)
+
+
+### Bug Fixes
+
+* **ci:** prevent placeholder 1.0.0 from overriding resolved app version ([c15484e](https://github.com/Redneck-Vibecoding/cuanto-llevo-gastao/commit/c15484e949a237daf64e444e25c82b7ded6e3a02))
+
 # [1.16.0](https://github.com/Redneck-Vibecoding/cuanto-llevo-gastao/compare/v1.15.0...v1.16.0) (2026-11-29)
 
 
