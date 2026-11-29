@@ -1,3 +1,10 @@
+# [1.16.0](https://github.com/Redneck-Vibecoding/cuanto-llevo-gastao/compare/v1.15.0...v1.16.0) (2026-11-29)
+
+
+### Features
+
+* **expenses:** add establishment autocomplete from common and historical stores ([f2e78f0](https://github.com/Redneck-Vibecoding/cuanto-llevo-gastao/commit/f2e78f027f55556390ebcc9239cdf1a3794beadb))
+
 # [1.15.0](https://github.com/Redneck-Vibecoding/cuanto-llevo-gastao/compare/v1.14.1...v1.15.0) (2026-11-29)
 
 
